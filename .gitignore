@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.pem
+*.key
+*.p12
+*.pfx
+project.private.config.json
+.DS_Store
+node_modules/
+dist/
+.build/
+.swc/

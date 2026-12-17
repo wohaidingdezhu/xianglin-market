@@ -1,0 +1,51 @@
+{
+  "name": "xianglin-market",
+  "version": "0.1.0",
+  "private": true,
+  "description": "乡邻集 · 乡村二手交易微信小程序与本地体验版",
+  "scripts": {
+    "start": "sh scripts/start.sh",
+    "build:h5": "taro build --type h5",
+    "build:weapp": "taro build --type weapp",
+    "build:ops": "node scripts/build-ops.cjs",
+    "preview:ops": "npm run build:ops && go run ./backend/api ops-demo",
+    "build": "npm run build:h5 && npm run build:weapp && npm run build:ops",
+    "test": "go test ./backend/...",
+    "learn": "go test ./backend/api -count=1 -v -run ^TestLearn",
+    "check": "npm run check:ui && go vet ./backend/...",
+    "check:ui": "tsc --project jsconfig.json && tsc --project admin/tsconfig.json"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@tarojs/components": "4.3.0",
+    "@tarojs/components-react": "4.3.0",
+    "@tarojs/helper": "4.3.0",
+    "@tarojs/plugin-framework-react": "4.3.0",
+    "@tarojs/plugin-platform-h5": "4.3.0",
+    "@tarojs/plugin-platform-weapp": "4.3.0",
+    "@tarojs/react": "4.3.0",
+    "@tarojs/runtime": "4.3.0",
+    "@tarojs/shared": "4.3.0",
+    "@tarojs/taro": "4.3.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-react": "^7.29.7",
+    "@tarojs/cli": "4.3.0",
+    "@tarojs/webpack5-runner": "4.3.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "18.3.7",
+    "@types/webpack-env": "^1.18.0",
+    "babel-preset-taro": "4.3.0",
+    "esbuild": "0.21.5",
+    "react-refresh": "^0.14.2",
+    "sass": "^1.83.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.7.0"
+  }
+}

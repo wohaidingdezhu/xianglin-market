@@ -1,0 +1,15 @@
+{
+  "description": "乡邻集 · 乡村二手交易",
+  "miniprogramRoot": "dist/weapp/",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "xianglin-market",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "condition": {}
+}
