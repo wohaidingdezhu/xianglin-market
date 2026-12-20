@@ -16,7 +16,15 @@ npm start
 
 ## 从源码学一笔交易
 
-- 运行 `npm run learn`，查看同一批商品在 Go 与 Java 中的排序，以及木桌从审核到模拟到账的状态变化。按[三节源码练习](docs/learning.md)逐步对照输出。
+安装依赖后，可单独启动[源码课堂](docs/learning.md)，无需先启动集市或配置微信。
+
+```sh
+npm run learn:lab
+```
+
+打开 [本地课堂](http://127.0.0.1:3214/)，从「首页推荐」进入「Java 同组穿插」，切换 B1 所在乡镇，看看第二件商品会不会变。接下来可以跟着一张木桌学下单与支付、关单并发、事务回滚、分账与退款。5 课共 10 道题，答错时可回看对应步骤，进度只保存在当前浏览器。
+
+- 只看终端输出时运行 `npm run learn`。测试调用本地 Go 和 Java 代码，使用临时数据与模拟微信响应，不会扣款。
 - 运行 `npm run preview:ops`，打开 [运营工作台演示](http://127.0.0.1:3212/ops/)。演示只监听本机，数据保存在内存，独立于 3210 的集市。可重置演示记录，卖家同步和退款查询均为模拟。
 - 正式工作台需要[独立配置](docs/launch.md#运营工作台)，网页不能提交进件资料、发起退款或执行分账。
 
@@ -27,6 +35,7 @@ npm start
 | `src/pages/`、`src/ui.jsx` | Taro + React 实现七个页面，微信和 H5 共享组件与业务交互。 |
 | `src/pages/home/useMarketFeed.js`、`src/usePageReturn.js` | 管理首页加载、筛选、游标、页面返回和过期刷新。页面组件只负责界面与交互。 |
 | `src/api.js` | 会话、网络、图片上传及微信收银台等端能力。H5 使用同源 API，微信包通过构建变量 `MARKET_API` 指向 HTTPS 后端。 |
+| `learning/`、`scripts/build-learn.cjs`、`tools/learn/` | 独立 React 课堂。构建时测试并提取源码，Go 仅在本机提供构建好的页面。课堂单独构建，不进入小程序、H5 或工作台。 |
 | `admin/` | 独立 React + TypeScript 工作台。列表读取由 `useQueue.ts` 管理，确认与提交由 `useDecision.ts` 管理，编译到 `dist/ops`。 |
 | `backend/api/main.go`、`http.go`、`listings.go` | Go 服务启动、路由与鉴权分流、发布与举报。用户端、工作台及 CLI 共用一个业务进程。 |
 | `backend/api/ops_auth.go`、`ops.go`、`dashboard.go` | 运营授权、审核与处理、列表字段筛选和分页。`sellers.go` 处理卖家入驻。 |
@@ -55,12 +64,13 @@ npm start
 
 ## 验证与上线
 
-`npm run check` 使用 TypeScript 检查小程序、H5 和独立工作台源码，再运行 `go vet`。测试使用临时库与微信接口替身。
+`npm run check` 使用 TypeScript 检查小程序、H5、运营工作台和课堂源码，再运行 `go vet`。测试使用临时库与微信接口替身。
 
 ```sh
 npm run check
 npm test
-go test -race ./backend/...
+go test -race ./backend/... ./tools/...
+npm run build:learn
 ```
 
 - [测试范围与验收记录](docs/verification.md)

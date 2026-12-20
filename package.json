@@ -10,10 +10,12 @@
     "build:ops": "node scripts/build-ops.cjs",
     "preview:ops": "npm run build:ops && go run ./backend/api ops-demo",
     "build": "npm run build:h5 && npm run build:weapp && npm run build:ops",
-    "test": "go test ./backend/...",
+    "test": "go test ./backend/... ./tools/...",
     "learn": "go test ./backend/api -count=1 -v -run ^TestLearn",
-    "check": "npm run check:ui && go vet ./backend/...",
-    "check:ui": "tsc --project jsconfig.json && tsc --project admin/tsconfig.json"
+    "build:learn": "node scripts/build-learn.cjs",
+    "learn:lab": "npm run build:learn && go run ./tools/learn",
+    "check": "npm run check:ui && go vet ./backend/... ./tools/...",
+    "check:ui": "tsc --project jsconfig.json && tsc --project admin/tsconfig.json && tsc --project learning/tsconfig.json"
   },
   "engines": {
     "node": ">=20.19"
